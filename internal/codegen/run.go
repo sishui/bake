@@ -118,7 +118,7 @@ func generateCustomStruct(ctx context.Context, c *config.Config, tmpl *templates
 		if err != nil {
 			return err
 		}
-		slog.DebugContext(ctx, "generated custom struct", "struct", cs.Name, "file", filename+".gen.go")
+		slog.DebugContext(ctx, "generated custom struct", "struct", cs.Name, "file", filename+".bake.go")
 	}
 	return nil
 }
@@ -248,7 +248,7 @@ func cleanDir(dir string) error {
 		if err != nil {
 			return err
 		}
-		if strings.HasSuffix(path, "gen.go") || strings.HasSuffix(path, "gen_test.go") {
+		if strings.HasSuffix(path, "bake.go") || strings.HasSuffix(path, "bake_test.go") {
 			return os.Remove(path)
 		}
 		return nil
@@ -256,7 +256,7 @@ func cleanDir(dir string) error {
 }
 
 func writeFile(ctx context.Context, dir string, filename string, data *bytes.Buffer) (string, error) {
-	fullPath := filepath.Join(dir, filename+".gen.go")
+	fullPath := filepath.Join(dir, filename+".bake.go")
 	file, err := os.OpenFile(fullPath, os.O_WRONLY|os.O_CREATE|os.O_TRUNC, 0o644)
 	if err != nil {
 		return "", err

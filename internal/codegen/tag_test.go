@@ -126,29 +126,29 @@ func TestOptPK(t *testing.T) {
 
 func TestOptUnique(t *testing.T) {
 	tests := []struct {
-		name    string
-		col     schema.Column
-		want    []string
+		name string
+		col  schema.Column
+		want []string
 	}{
 		{
-			name:    "single unique",
-			col:     schema.Column{IndexName: "idx_email", NonUnique: 0, IsMultiKey: false},
-			want:    []string{"unique"},
+			name: "single unique",
+			col:  schema.Column{IndexName: "idx_email", NonUnique: 0, IsMultiKey: false},
+			want: []string{"unique"},
 		},
 		{
-			name:    "composite unique",
-			col:     schema.Column{IndexName: "idx_unique_range", NonUnique: 0, IsMultiKey: true},
-			want:    []string{"unique:idx_unique_range"},
+			name: "composite unique",
+			col:  schema.Column{IndexName: "idx_unique_range", NonUnique: 0, IsMultiKey: true},
+			want: []string{"unique:idx_unique_range"},
 		},
 		{
-			name:    "non-unique index",
-			col:     schema.Column{IndexName: "idx_name", NonUnique: 1, IsMultiKey: false},
-			want:    nil,
+			name: "non-unique index",
+			col:  schema.Column{IndexName: "idx_name", NonUnique: 1, IsMultiKey: false},
+			want: nil,
 		},
 		{
-			name:    "no index",
-			col:     schema.Column{},
-			want:    nil,
+			name: "no index",
+			col:  schema.Column{},
+			want: nil,
 		},
 	}
 
@@ -395,11 +395,11 @@ func TestNewBunTag_DeletedAt(t *testing.T) {
 		{
 			name: "deleted_at composite unique",
 			col: schema.Column{
-				Name:      "deleted_at",
-				Nullable:  "YES",
-				DataType:  "timestamp",
-				IndexName: "idx_unique",
-				NonUnique: 0,
+				Name:       "deleted_at",
+				Nullable:   "YES",
+				DataType:   "timestamp",
+				IndexName:  "idx_unique",
+				NonUnique:  0,
 				IsMultiKey: true,
 			},
 			want: NewTag("bun", "deleted_at", "unique:idx_unique", "soft_delete", "nullzero"),
